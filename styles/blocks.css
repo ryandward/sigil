@@ -1,0 +1,601 @@
+/*
+ * Blocks — component-scoped styles
+ *
+ * CUBE "B" layer. Visual treatment for named components.
+ *
+ * Rules:
+ *   1. Reference intent aliases only. Never raw hex/px/numbers.
+ *   2. No [data-*] selectors — those belong in exceptions.css.
+ *   3. Component-specific layout is allowed here when unique to the block.
+ */
+
+/* ═══════════════════════════════════════════
+ * Site header
+ * ═══════════════════════════════════════════ */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: clamp(var(--space-4), 4vw, var(--space-12));
+  background: var(--color-ground);
+  border-bottom: var(--border-thin) solid var(--color-metal-muted);
+}
+
+.header-logo {
+  font-family: var(--font-family-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-caps: small-caps;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-metal);
+}
+
+.header-nav {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.header-nav a {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color var(--transition-interact);
+}
+
+.header-nav a:hover {
+  color: var(--color-ink);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  color: var(--color-ink-muted);
+  transition: color var(--transition-interact);
+  border-radius: 50%;
+}
+
+.theme-toggle:hover {
+  color: var(--color-metal);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Hero
+ * ═══════════════════════════════════════════ */
+
+.hero {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.hero-sigil {
+  width: clamp(120px, 22vw, 180px);
+  height: auto;
+  color: var(--color-metal);
+  margin-bottom: var(--space-10);
+}
+
+.hero-sigil line,
+.hero-sigil circle,
+.hero-sigil polygon {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: sigilDraw 2s var(--ease-decel) forwards;
+}
+
+.hero-sigil .sigil-dot {
+  stroke-dasharray: 0;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  animation: sigilReveal 0.4s var(--ease-decel) 1.6s forwards;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  animation: sigilReveal 0.6s var(--ease-decel) 1.8s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: var(--space-3);
+}
+
+.hero-tagline {
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-16);
+}
+
+.hero-cta {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-metal);
+  padding-block: var(--space-2);
+  border-bottom: var(--border-thin) solid var(--color-metal);
+  transition: border-color var(--transition-interact), color var(--transition-interact);
+}
+
+.hero-cta:hover {
+  border-color: var(--color-metal-bright);
+  color: var(--color-metal-bright);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Section heading
+ * ═══════════════════════════════════════════ */
+
+.section-heading {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.section-heading span {
+  display: inline-block;
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-thin) solid var(--color-metal);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Spread controls
+ * ═══════════════════════════════════════════ */
+
+.spread-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+}
+
+.spread-type {
+  padding: var(--space-2) var(--space-2);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  background: transparent;
+  border: none;
+  border-bottom: var(--border-thin) solid transparent;
+  transition: color var(--transition-interact), border-color var(--transition-interact);
+}
+
+.spread-type:hover {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-metal-muted);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card spread
+ * ═══════════════════════════════════════════ */
+
+.spread {
+  display: flex;
+  justify-content: center;
+  gap: clamp(var(--space-4), 4vw, var(--space-10));
+  margin-bottom: var(--space-10);
+  perspective: 1200px;
+}
+
+.card-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.slot-label {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card
+ * ═══════════════════════════════════════════ */
+
+.card {
+  width: clamp(100px, 18vw, 150px);
+  aspect-ratio: var(--card-ratio);
+  cursor: pointer;
+  position: relative;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-flip) var(--ease-flip);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* ── Card back ── */
+
+.card-back {
+  background: var(--color-surface-raised);
+  border: var(--border-thin) solid var(--color-metal);
+  color: var(--color-metal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back-border {
+  position: absolute;
+  inset: var(--space-2);
+  border: var(--border-thin) solid var(--color-metal);
+  pointer-events: none;
+}
+
+.card-back-hexagram {
+  width: 45%;
+  height: auto;
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* ── Card front ── */
+
+.card-front {
+  transform: rotateY(180deg);
+  background: var(--color-surface-raised);
+  border: var(--border-thin) solid var(--color-metal-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3) var(--space-2);
+  width: 100%;
+  height: 100%;
+  gap: var(--space-px);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.card-numeral {
+  font-family: var(--font-family-serif);
+  font-size: var(--text-display);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: lining-nums;
+  color: var(--color-metal);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.card-divider {
+  width: var(--space-8);
+  height: var(--border-thin);
+  background: var(--color-metal);
+  margin-block: var(--space-1);
+}
+
+.card-name {
+  font-variant-caps: small-caps;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-ink);
+  line-height: var(--leading-snug);
+}
+
+.card-meaning {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  line-height: var(--leading-snug);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Buttons — typographic, no frames, no radius
+ * ═══════════════════════════════════════════ */
+
+.btn {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  border: none;
+  color: var(--color-metal);
+  border-bottom: var(--border-thin) solid var(--color-metal);
+  transition: color var(--transition-interact), border-color var(--transition-interact);
+  cursor: pointer;
+}
+
+.btn:hover {
+  color: var(--color-metal-bright);
+  border-bottom-color: var(--color-metal-bright);
+}
+
+.btn-primary {
+  /* alias of .btn — same treatment. The class stays for markup compatibility. */
+}
+
+.btn-ghost {
+  /* alias of .btn — same treatment. */
+}
+
+/* Draw action: the single operative act. Content voice — serif, not chrome mono.
+   Rubricated imperative verbs in grimoires are serif, not typewriter. Matches
+   the hero title SIGIL. Solid rubric block with ground-color text — the whole
+   button IS the rubric channel. Square-cornered, no gradient, no glass. */
+#drawBtn {
+  font-family: var(--font-family-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  padding: var(--space-4) var(--space-10);
+  background: var(--color-rubric);
+  color: var(--color-ground);
+  border: var(--border-thin) solid var(--color-rubric);
+  cursor: pointer;
+  transition: background var(--transition-interact), border-color var(--transition-interact);
+}
+
+#drawBtn:hover,
+#drawBtn:focus-visible {
+  background: var(--color-ground);
+  color: var(--color-rubric);
+}
+
+#drawBtn:active {
+  background: var(--color-rubric);
+  color: var(--color-ground);
+}
+
+.spread-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+
+/* ═══════════════════════════════════════════
+ * Journal
+ * ═══════════════════════════════════════════ */
+
+.journal-compose {
+  margin-bottom: var(--space-12);
+}
+
+.journal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.journal-meta time {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.journal-cards-list {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.journal-page {
+  background: var(--color-ground);
+  border-top: var(--border-thin) solid var(--color-metal);
+  border-bottom: var(--border-thin) solid var(--color-metal);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.journal-page textarea {
+  width: 100%;
+  min-height: 180px;
+  background: transparent;
+  border: none;
+  color: var(--color-ink);
+  outline: none;
+  font-family: var(--font-family-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+.journal-page textarea::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.journal-compose-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+
+/* ── Journal history ── */
+
+.journal-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-px);
+}
+
+.journal-entry {
+  padding: var(--space-5) var(--space-0);
+  border-top: var(--border-thin) solid var(--color-metal-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.entry-date {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.entry-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.journal-card-tag {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.entry-text {
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-muted);
+}
+
+.entry-text-preview {
+  /* body preview — ink-muted, no drop cap */
+}
+
+.entry-text-full {
+  display: none;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink);
+}
+
+.entry-text-full::first-letter {
+  font-size: 3em;
+  float: left;
+  line-height: 1;
+  margin-right: 0.1em;
+  margin-top: 0.05em;
+  color: var(--color-rubric);
+}
+
+.entry-actions {
+  display: none;
+  margin-top: var(--space-3);
+}
+
+.btn-danger {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  background: transparent;
+  border: none;
+  padding: var(--space-1) var(--space-3);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.btn-danger:hover {
+  color: var(--color-ink);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Footer
+ * ═══════════════════════════════════════════ */
+
+.site-footer {
+  text-align: center;
+  padding: var(--space-12) var(--space-4) var(--space-8);
+}
+
+.footer-rule {
+  width: var(--space-16);
+  height: var(--border-thin);
+  background: var(--color-metal-muted);
+  margin: var(--space-0) auto var(--space-6);
+}
+
+.site-footer p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Keyframe animations
+ * ═══════════════════════════════════════════ */
+
+@keyframes sigilDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes sigilReveal {
+  to { opacity: 1; }
+}
+
+@keyframes dealIn {
+  0%   { opacity: 0; transform: translateY(30px) scale(0.92); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}

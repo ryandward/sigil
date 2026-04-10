@@ -1,0 +1,228 @@
+/*
+ * Exceptions — data-attribute state variations
+ *
+ * CUBE "E" layer. Highest cascade priority.
+ *
+ * This is the ONLY place where data drives visuals.
+ * JS declares intent via data-attributes.
+ * This file maps that intent to visual treatment.
+ *
+ * Rules:
+ *   1. Every selector here targets a [data-*] attribute or @media.
+ *   2. Reference intent aliases only. Never raw values.
+ */
+
+
+/* ═══════════════════════════════════════════
+ * Theme: icon visibility
+ * ═══════════════════════════════════════════ */
+
+[data-theme="dark"] .icon-sun  { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun  { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+
+/* ═══════════════════════════════════════════
+ * Spread type
+ * ═══════════════════════════════════════════ */
+
+[data-spread="single"] .card-slot:not([data-position="present"]) {
+  display: none;
+}
+
+[data-spread="single"] .slot-label {
+  display: none;
+}
+
+
+/* ═══════════════════════════════════════════
+ * Spread type button: active
+ * ═══════════════════════════════════════════ */
+
+.spread-type[data-active] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-metal);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card slot: present position offset
+ * ═══════════════════════════════════════════ */
+
+.card-slot[data-position="present"] {
+  transform: translateY(calc(var(--space-2) * -1));
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card slot: empty
+ * ═══════════════════════════════════════════ */
+
+[data-empty] .card {
+  cursor: default;
+}
+
+[data-empty] .card-back {
+  background: var(--color-surface-empty);
+  border-style: dashed;
+  border-color: var(--color-metal-muted);
+  color: var(--color-metal-muted);
+}
+
+[data-empty] .card-back-border {
+  border-style: dashed;
+  border-color: var(--color-metal-muted);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card slot: dealt
+ * ═══════════════════════════════════════════ */
+
+[data-dealt] {
+  animation: dealIn var(--duration-slow) var(--ease-deal) both;
+  animation-delay: var(--deal-delay, 0ms);
+}
+
+[data-dealt] .card-back,
+[data-dealt] .card-front {
+  box-shadow: var(--shadow-card);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card: flipped
+ * ═══════════════════════════════════════════ */
+
+[data-flipped] .card-inner {
+  transform: rotateY(180deg);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card: hover (unflipped, non-empty)
+ * ═══════════════════════════════════════════ */
+
+.card-slot:not([data-empty]):not(:has([data-flipped])) .card:hover .card-inner {
+  transform: translateY(calc(var(--space-1) * -1));
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.card-slot:not([data-empty]):not(:has([data-flipped])) .card:hover .card-back {
+  box-shadow: var(--shadow-float);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Card content: reversed — rubric color swap
+ * (rotation deleted; rubrication is the signal)
+ * ═══════════════════════════════════════════ */
+
+.card-content[data-reversed] {
+  color: var(--color-rubric);
+}
+
+.card-content[data-reversed] .card-numeral {
+  color: var(--color-rubric);
+}
+
+.card-content[data-reversed] .card-name {
+  color: var(--color-rubric);
+}
+
+.card-content[data-reversed] .card-meaning {
+  color: var(--color-rubric);
+}
+
+.card-content[data-reversed] .card-divider {
+  background: var(--color-rubric);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Journal card tag: reversed
+ * ═══════════════════════════════════════════ */
+
+.journal-card-tag[data-reversed] {
+  color: var(--color-rubric);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Journal entry: expanded
+ * ═══════════════════════════════════════════ */
+
+.journal-entry[data-expanded] .entry-text-preview {
+  display: none;
+}
+
+.journal-entry[data-expanded] .entry-text-full {
+  display: block;
+  color: var(--color-ink);
+}
+
+.journal-entry[data-expanded] .entry-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Responsive exceptions
+ * ═══════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+  .header-nav {
+    gap: var(--space-5);
+  }
+
+  .spread {
+    gap: var(--space-2);
+  }
+
+  .card-slot[data-position="present"] {
+    transform: translateY(calc(var(--space-1) * -1));
+  }
+
+  .journal-entry:hover {
+    margin-inline: var(--space-0);
+    padding-inline: var(--space-0);
+    background: transparent;
+  }
+}
+
+@media (max-width: 400px) {
+  .card {
+    width: 85px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════
+ * Reduced motion
+ * ═══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--duration-fast) !important;
+  }
+
+  .hero-content {
+    opacity: 1;
+  }
+
+  .hero-sigil line,
+  .hero-sigil circle,
+  .hero-sigil polygon {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hero-sigil .sigil-dot {
+    animation: none;
+    opacity: 1;
+  }
+}

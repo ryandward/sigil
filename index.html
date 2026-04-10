@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sigil — Tarot & Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+
+  <header class="site-header pin">
+    <a href="#" class="header-logo">Sigil</a>
+    <nav class="header-nav">
+      <a href="#reading">Reading</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="hero-sigil" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="0.4" class="sigil-line" style="--d:0"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.4" class="sigil-line" style="--d:1"/>
+        <circle cx="100" cy="100" r="28" fill="none" stroke="currentColor" stroke-width="0.4" class="sigil-line" style="--d:2"/>
+        <line x1="100" y1="6" x2="100" y2="194" stroke="currentColor" stroke-width="0.3" class="sigil-line" style="--d:3"/>
+        <line x1="6" y1="100" x2="194" y2="100" stroke="currentColor" stroke-width="0.3" class="sigil-line" style="--d:4"/>
+        <line x1="34" y1="34" x2="166" y2="166" stroke="currentColor" stroke-width="0.2" class="sigil-line" style="--d:5"/>
+        <line x1="166" y1="34" x2="34" y2="166" stroke="currentColor" stroke-width="0.2" class="sigil-line" style="--d:6"/>
+        <circle cx="100" cy="8" r="2.5" fill="currentColor" class="sigil-dot" style="--d:7"/>
+        <circle cx="100" cy="192" r="2.5" fill="currentColor" class="sigil-dot" style="--d:7"/>
+        <circle cx="8" cy="100" r="2.5" fill="currentColor" class="sigil-dot" style="--d:7"/>
+        <circle cx="192" cy="100" r="2.5" fill="currentColor" class="sigil-dot" style="--d:7"/>
+        <polygon points="100,30 112,70 100,60 88,70" fill="none" stroke="currentColor" stroke-width="0.4" class="sigil-line" style="--d:3"/>
+        <polygon points="100,170 112,130 100,140 88,130" fill="none" stroke="currentColor" stroke-width="0.4" class="sigil-line" style="--d:4"/>
+      </svg>
+      <div class="hero-content">
+        <h1 class="hero-title">Sigil</h1>
+        <p class="hero-tagline">Read the cards. Write your truth.</p>
+        <a href="#reading" class="hero-cta">Begin a reading</a>
+      </div>
+    </section>
+
+    <section id="reading" class="region center">
+      <h2 class="section-heading"><span>The Spread</span></h2>
+
+      <div class="spread-controls">
+        <button class="spread-type" data-type="three" data-active>Three Card</button>
+        <button class="spread-type" data-type="single">Single Card</button>
+      </div>
+
+      <div class="spread" id="spread" data-spread="three">
+        <div class="card-slot" data-position="past" data-empty>
+          <div class="card" role="button" tabindex="0" aria-label="Tap to reveal card">
+            <div class="card-inner">
+              <div class="card-face card-back">
+                <div class="card-back-border"></div>
+                <svg class="card-back-hexagram" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <polygon points="50,22 74,64 26,64" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <polygon points="50,78 74,36 26,36" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <div class="card-face card-front"></div>
+            </div>
+          </div>
+          <span class="slot-label">Past</span>
+        </div>
+        <div class="card-slot" data-position="present" data-empty>
+          <div class="card" role="button" tabindex="0" aria-label="Tap to reveal card">
+            <div class="card-inner">
+              <div class="card-face card-back">
+                <div class="card-back-border"></div>
+                <svg class="card-back-hexagram" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <polygon points="50,22 74,64 26,64" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <polygon points="50,78 74,36 26,36" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <div class="card-face card-front"></div>
+            </div>
+          </div>
+          <span class="slot-label">Present</span>
+        </div>
+        <div class="card-slot" data-position="future" data-empty>
+          <div class="card" role="button" tabindex="0" aria-label="Tap to reveal card">
+            <div class="card-inner">
+              <div class="card-face card-back">
+                <div class="card-back-border"></div>
+                <svg class="card-back-hexagram" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <polygon points="50,22 74,64 26,64" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <polygon points="50,78 74,36 26,36" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <div class="card-face card-front"></div>
+            </div>
+          </div>
+          <span class="slot-label">Future</span>
+        </div>
+      </div>
+
+      <div class="spread-actions">
+        <button class="btn btn-primary" id="drawBtn">Draw Cards</button>
+        <button class="btn btn-ghost hidden" id="journalBtn">Journal this reading</button>
+      </div>
+    </section>
+
+    <section id="journal" class="region center">
+      <h2 class="section-heading"><span>Journal</span></h2>
+
+      <div class="journal-compose" id="journalCompose">
+        <div class="journal-meta">
+          <time id="journalDate"></time>
+          <div class="journal-cards-list" id="journalCards"></div>
+        </div>
+        <div class="journal-page">
+          <textarea id="journalText" placeholder="What do these cards mean to you today?" rows="8"></textarea>
+        </div>
+        <div class="journal-compose-actions">
+          <button class="btn btn-primary" id="saveBtn">Save Entry</button>
+        </div>
+      </div>
+
+      <div class="journal-history" id="journalHistory"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-rule"></div>
+    <p>Sigil — a personal tarot practice</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

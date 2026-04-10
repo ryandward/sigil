@@ -1,0 +1,68 @@
+/*
+ * Utilities — named intents, one job each
+ *
+ * CUBE "U" layer. Single-purpose overrides.
+ * Higher cascade priority than blocks by layer order.
+ *
+ * Rules:
+ *   1. Reference intent aliases only. Never raw values.
+ *   2. No [data-*] selectors — those belong in exceptions.css.
+ */
+
+
+/* ═══════════════════════════════════════════
+ * Text utilities — 4-step scale
+ * ═══════════════════════════════════════════ */
+
+.text-sm   { font-size: var(--text-sm); }
+.text-body { font-size: var(--text-body); }
+.text-lg   { font-size: var(--text-lg); }
+.text-xl   { font-size: var(--text-xl); }
+
+
+/* ═══════════════════════════════════════════
+ * Color utilities
+ * ═══════════════════════════════════════════ */
+
+.color-metal { color: var(--color-metal); }
+.color-muted { color: var(--color-ink-muted); }
+.color-faint { color: var(--color-ink-faint); }
+
+
+/* ═══════════════════════════════════════════
+ * Weight utilities
+ * ═══════════════════════════════════════════ */
+
+.weight-normal   { font-weight: var(--weight-normal); }
+
+
+/* ═══════════════════════════════════════════
+ * Interaction vocabulary
+ * ═══════════════════════════════════════════ */
+
+.pin {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+}
+
+
+/* ═══════════════════════════════════════════
+ * Display utilities
+ * ═══════════════════════════════════════════ */
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: var(--space-px);
+  height: var(--space-px);
+  padding: var(--space-0);
+  margin: calc(var(--space-px) * -1);
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

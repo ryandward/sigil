@@ -1,0 +1,24 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node (future-proofing — none at present)
+node_modules/
+dist/
+
+# Claude agent artifacts — local only, never shipped to the public repo
+docs/
+CLAUDE.md
+AGENTS.md
+.claude/
+.clauderc
